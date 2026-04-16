@@ -23,6 +23,20 @@ namespace TimHanewich.Ollama
             //To return
             ChatResponse ToReturn = new ChatResponse();
 
+            //created_at
+            JProperty? prop_created_at = root.Property("created_at");
+            if (prop_created_at != null)
+            {
+                ToReturn.CreatedAt = DateTime.Parse(prop_created_at.Value.ToString());
+            }
+
+            //model
+            JProperty? prop_model = root.Property("model");
+            if (prop_model != null)
+            {
+                ToReturn.Model = prop_model.Value.ToString();
+            }
+
             //Get prompt tokens
             JToken? prompt_tokens = root.SelectToken("prompt_eval_count");
             if (prompt_tokens != null)
