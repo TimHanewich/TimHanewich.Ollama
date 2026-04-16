@@ -7,10 +7,9 @@ namespace TimHanewich.Ollama
     public class Message
     {
         public Role Role {get; set;}
-        public string? Content {get; set;} //if there is text content
-
-        //Used for messages from the model that calls tools
-        public ToolCall[] ToolCalls {get; set;}
+        public string? Thinking {get; set;}                //if there are thinking tokens
+        public string? Content {get; set;}                 //if there is text content
+        public ToolCall[] ToolCalls {get; set;}            //Used for messages from the model that calls tools
 
         public Message()
         {
