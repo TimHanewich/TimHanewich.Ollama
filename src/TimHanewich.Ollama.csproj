@@ -1,21 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <PackageId>TimHanewich.AgentFramework</PackageId>
-    <Title>TimHanewich.AgentFramework</Title>
-    <Version>0.3.0</Version>
+    <PackageId>TimHanewich.Ollama</PackageId>
+    <Title>TimHanewich.Ollama</Title>
+    <Version>0.1.0</Version>
     <Authors>Tim Hanewich</Authors>
-    <Product>TimHanewich.AgentFramework</Product>
-    <Description>Framework for developing agents through faciliting LLM inference.</Description>
+    <Product>TimHanewich.Ollama</Product>
+    <Description>Lightweight framework for interfacing with local language models running via Ollama.</Description>
     <Copyright>Tim Hanewich</Copyright>
-    <PackageProjectUrl>https://github.com/TimHanewich/TimHanewich.AgentFramework</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/TimHanewich/TimHanewich.Ollama</PackageProjectUrl>
     <PackageIcon>icon.png</PackageIcon>
-    <RepositoryUrl>https://github.com/TimHanewich/TimHanewich.AgentFramework</RepositoryUrl>
+    <RepositoryUrl>https://github.com/TimHanewich/TimHanewich.Ollama</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageTags>agents;agent;ai;llm;openai</PackageTags>
+    <PackageTags>agents;agent;ai;llm;ollama</PackageTags>
     <PackageLicenseFile>license.md</PackageLicenseFile>
   </PropertyGroup>
 
