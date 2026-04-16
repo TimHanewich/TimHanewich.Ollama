@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>TimHanewich.AgentFramework</PackageId>
+    <Title>TimHanewich.AgentFramework</Title>
+    <Version>0.3.0</Version>
+    <Authors>Tim Hanewich</Authors>
+    <Product>TimHanewich.AgentFramework</Product>
+    <Description>Framework for developing agents through faciliting LLM inference.</Description>
+    <Copyright>Tim Hanewich</Copyright>
+    <PackageProjectUrl>https://github.com/TimHanewich/TimHanewich.AgentFramework</PackageProjectUrl>
+    <PackageIcon>icon.png</PackageIcon>
+    <RepositoryUrl>https://github.com/TimHanewich/TimHanewich.AgentFramework</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>agents;agent;ai;llm;openai</PackageTags>
+    <PackageLicenseFile>license.md</PackageLicenseFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\license.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="icon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>
