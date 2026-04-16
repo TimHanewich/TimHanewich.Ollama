@@ -15,67 +15,9 @@ namespace TimHanewich.Ollama
             HttpRequestMessage req = new HttpRequestMessage();
             req.Method = HttpMethod.Post;
             req.RequestUri = new Uri("http://localhost:11434/api/chat"); //standard endpoint (assuming Ollama is running)
-
-            JObject body = new JObject();
-
-            //Add ollama specific stuff
-            body.Add("model", request.Model);
-            body.Add("stream", false);
-
-            //Add messages
-            JArray jmessages = new JArray();
-            foreach (Message msg in request.Messages)
-            {
-                //Add new message
-                JObject msgJson = new JObject();
-                jmessages.Add(msgJson);
-
-                //Add role
-                msgJson.Add("role", msg.Role.ToString());
-                
-                //Add content
-                if (msg.Content != null)
-                {
-                    msgJson.Add("content", msg.Content);
-                }
-
-                //tool calls?
-                if (msg.ToolCalls.Length > 0)
-                {
-                    JArray ToolCallsJson = new JArray();
-                    msgJson.Add("tool_calls", ToolCallsJson);
-                    foreach (ToolCall tc in msg.ToolCalls)
-                    {
-                        JObject ToolCallJson = new JObject();
-                        ToolCallsJson.Add(ToolCallJson);
-                        JObject function = new JObject();
-                        ToolCallJson.Add("function", function);
-                        function.Add("name", tc.ToolName);
-                        function.Add("arguments", tc.Arguments); //add as direct JSON (NOT encoded string like Azure OpenAI calls for)
-                    }
-                }
-            }
-            body.Add("messages", jmessages);
-
-            //Add tools
-            if (request.Tools.Count> 0)
-            {
-                JArray jtools = new JArray();
-                foreach (Tool tool in request.Tools)
-                {
-                    jtools.Add(tool.ToJSON());
-                }
-                body.Add("tools", jtools);
-            }
-
-            //Json mode?
-            if (request.JsonMode)
-            {
-                body.Add("format", "json");
-            }
-
+            req.Content = new StringContent(request.ToJSON().ToString(), Encoding.UTF8, "application/json"); //add body to request body
+            
             //Make API call
-            req.Content = new StringContent(body.ToString(), Encoding.UTF8, "application/json"); //add body to request body
             HttpClient hc = new HttpClient();
             hc.Timeout = new TimeSpan(24, 0, 0);
             HttpResponseMessage resp = await hc.SendAsync(req);
@@ -86,31 +28,8 @@ namespace TimHanewich.Ollama
             }
             JObject contentjo = JObject.Parse(content);
 
-            //To return
-            ChatResponse ToReturn = new ChatResponse();
-
-            //Get prompt tokens
-            JToken? prompt_tokens = contentjo.SelectToken("prompt_eval_count");
-            if (prompt_tokens != null)
-            {
-                ToReturn.InputTokens = Convert.ToInt32(prompt_tokens.ToString());
-            }
-
-            //Get completion tokens
-            JToken? completion_tokens = contentjo.SelectToken("eval_count");
-            if (completion_tokens != null)
-            {
-                ToReturn.OutputTokens = Convert.ToInt32(completion_tokens.ToString());
-            }
-            
-            //Strip out message portion
-            JToken? message = contentjo.SelectToken("message");
-            if (message == null)
-            {
-                throw new Exception("Property 'message' not in model's response. Full content of response: " + contentjo.ToString());
-            }
-            JObject ResponseMessage = (JObject)message;
-            ToReturn.Message = Message.Parse(ResponseMessage);
+            //Parse
+            ChatResponse ToReturn = ChatResponse.Parse(contentjo);
 
             return ToReturn;
         }
