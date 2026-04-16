@@ -29,6 +29,8 @@ namespace TimHanewich.Ollama
             JObject contentjo = JObject.Parse(content);
 
             //Parse
+            Console.WriteLine(contentjo.ToString(Formatting.Indented));
+            Console.ReadLine();
             ChatResponse ToReturn = ChatResponse.Parse(contentjo);
 
             return ToReturn;

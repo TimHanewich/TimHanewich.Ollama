@@ -50,6 +50,16 @@ namespace TimHanewich.Ollama
                 }
             }
 
+            //Get thinking
+            JProperty? prop_thinking = message.Property("thinking");
+            if (prop_thinking != null)
+            {
+                if (prop_thinking.Value.Type != JTokenType.Null)
+                {
+                    ToReturn.Thinking = prop_thinking.Value.ToString();
+                }
+            }
+
             //Get content
             JProperty? content = message.Property("content");
             if (content != null)
