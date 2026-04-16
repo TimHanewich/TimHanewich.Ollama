@@ -1,6 +1,6 @@
 using System;
 
-namespace TimHanewich.AgentFramework
+namespace TimHanewich.Ollama
 {
     public enum Role
     {

@@ -2,7 +2,7 @@ using System;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace TimHanewich.AgentFramework
+namespace TimHanewich.Ollama
 {
     public class Message
     {
