@@ -1,5 +1,4 @@
 using System;
-using TimHanewich.AgentFramework;
 
 namespace TimHanewich.Ollama
 {
