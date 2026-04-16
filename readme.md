@@ -101,3 +101,6 @@ OllamaClient ollama = new OllamaClient();
 ChatResponse resp = await ollama.ChatAsync(req);
 Console.WriteLine(resp.Message.Content); // structured JSON output
 ```
+
+## Other Resources
+- [Icon and banner](https://github.com/TimHanewich/TimHanewich.Ollama/releases/download/1/media.pptx)
